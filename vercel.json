@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/devops-roadmap.html",
+      "permanent": true
+    }
+  ]
+}
