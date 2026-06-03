@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --border: #1f2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #131c2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeDown 0.6s ease;
+  }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: fadeUp 0.5s ease 0.2s both;
+  }
+
+  .progress-info { flex: 1; }
+  .progress-info .p-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .bar-outer {
+    height: 8px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .progress-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .week-total {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  .phase {
+    margin-bottom: 12px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .phase-header:hover { border-color: var(--accent); background: #162035; }
+  .phase.collapsed .phase-header { border-radius: 12px; }
+
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .phase-title { font-size: 16px; font-weight: 700; flex: 1; }
+
+  .phase-weeks {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .chevron {
+    width: 16px; height: 16px;
+    color: var(--muted);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .phase.collapsed .chevron { transform: rotate(-90deg); }
+
+  .phase-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+    max-height: 9999px;
+    opacity: 1;
+  }
+
+  .phase.collapsed .phase-body { max-height: 0; opacity: 0; }
+
+  /* Topic rows */
+  .topic {
+    border-bottom: 1px solid rgba(31,45,69,0.6);
+  }
+  .topic:last-child { border-bottom: none; }
+
+  .topic-header {
+    display: grid;
+    grid-template-columns: 36px 1fr auto auto;
+    align-items: start;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .topic-header:hover { background: rgba(0,212,255,0.03); }
+  .topic.done .topic-name { text-decoration: line-through; color: var(--muted); }
+  .topic.done .topic-header { opacity: 0.6; }
+
+  .check {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .check:hover { border-color: var(--accent); background: rgba(0,212,255,0.08); }
+  .check.checked { background: var(--accent); border-color: var(--accent); }
+  .check svg { display: none; }
+  .check.checked svg { display: block; }
+
+  .topic-content { min-width: 0; }
+
+  .topic-name {
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 4px; line-height: 1.4;
+  }
+
+  .topic-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+  }
+
+  .topic-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; padding: 3px 8px;
+    border-radius: 100px; white-space: nowrap;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .expand-btn {
+    background: rgba(0,212,255,0.07);
+    border: 1px solid rgba(0,212,255,0.15);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-top: 2px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .expand-btn:hover { background: rgba(0,212,255,0.15); }
+
+  /* Detail panel */
+  .topic-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+    opacity: 0;
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(31,45,69,0.4);
+  }
+
+  .topic-detail.open {
+    max-height: 2000px;
+    opacity: 1;
+  }
+
+  .detail-inner {
+    padding: 20px 24px 20px 70px;
+  }
+
+  .detail-section {
+    margin-bottom: 18px;
+  }
+
+  .detail-section:last-child { margin-bottom: 0; }
+
+  .detail-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .subtopic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .subtopic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  .subtopic-item::before {
+    content: '›';
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+
+  .subtopic-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.2);
+    color: #a78bfa;
+  }
+
+  .tag.green {
+    background: rgba(16,185,129,0.1);
+    border-color: rgba(16,185,129,0.2);
+    color: var(--accent3);
+  }
+
+  .badge-blue { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .badge-green { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .badge-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .badge-yellow { background: rgba(245,158,11,0.1); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+
+  .note {
+    margin-top: 40px;
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.7;
+    animation: fadeUp 0.5s ease 0.8s both;
+  }
+
+  .note strong { color: var(--accent3); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    
+    <h1>DevOps Roadmap</h1>
+    <div class="subtitle">~46 weeks · click any topic to expand details</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="p-label">Overall Progress</div>
+      <div class="bar-outer"><div class="bar-inner" id="mainBar"></div></div>
+    </div>
+    <div>
+      <div class="progress-num" id="mainPct">0%</div>
+      <div class="week-total" id="weeksDone">0 / 18 topics</div>
+    </div>
+  </div>
+
+  <div id="roadmap"></div>
+
+  <div class="note">
+    <strong>Tip:</strong> Don't rush weeks — if a topic clicks early, spend the extra time on hands-on labs (KodeKloud, Killer.sh). Real DevOps interviews are scenario-based, not theory quizzes. Build something with each tool you learn.
+  </div>
+
+</div>
+
+<script>
+const TOPICS = {
+  linux: {
+    name: "Linux Fundamentals + Bash",
+    weeks: "3 weeks",
+    badge: "badge-blue",
+    sub: "File system · Permissions · Processes · Packages · Shell scripting",
+    detail: {
+      sections: [
+        {
+          title: "File System & Navigation",
+          items: [
+            "<strong>Directory structure</strong> — /, /etc, /var, /usr, /home, /tmp, /proc, /sys",
+            "<strong>Navigation</strong> — ls, cd, pwd, find, locate, tree",
+            "<strong>File operations</strong> — cp, mv, rm, mkdir, touch, ln (hard & soft links)",
+            "<strong>Viewing files</strong> — cat, less, more, head, tail, tail -f (live logs)",
+            "<strong>File search</strong> — find with -name, -type, -mtime, -exec; grep, grep -r",
+          ]
+        },
+        {
+          title: "Permissions & Ownership",
+          items: [
+            "<strong>chmod</strong> — numeric (755, 644) and symbolic (u+x, g-w) modes",
+            "<strong>chown / chgrp</strong> — changing file ownership",
+            "<strong>Special bits</strong> — SUID, SGID, Sticky bit",
+            "<strong>ACLs</strong> — getfacl, setfacl for fine-grained access control",
+            "<strong>umask</strong> — default permission masking",
+          ]
+        },
+        {
+          title: "Processes & System",
+          items: [
+            "<strong>Process commands</strong> — ps aux, top, htop, pgrep, pkill, kill, nice, renice",
+            "<strong>Background/foreground</strong> — &, jobs, fg, bg, nohup, disown",
+            "<strong>Systemd</strong> — systemctl start/stop/enable/status, journalctl -u, -f",
+            "<strong>Cron jobs</strong> — crontab -e, cron syntax, /etc/cron.d/",
+            "<strong>/proc filesystem</strong> — /proc/cpuinfo, meminfo, uptime interpretation",
+          ]
+        },
+        {
+          title: "Package Management",
+          items: [
+            "<strong>apt / apt-get</strong> — install, remove, update, upgrade, autoremove",
+            "<strong>yum / dnf</strong> — for RHEL/CentOS systems",
+            "<strong>dpkg / rpm</strong> — low-level package inspection",
+            "<strong>Snap / Flatpak</strong> — modern packaging awareness",
+            "<strong>Compiling from source</strong> — ./configure, make, make install",
+          ]
+        },
+        {
+          title: "Bash Scripting",
+          items: [
+            "<strong>Variables, arrays</strong> — declaring, referencing, special vars ($0, $1, $?, $$)",
+            "<strong>Conditionals</strong> — if/elif/else, test expressions, [[ ]], (( ))",
+            "<strong>Loops</strong> — for, while, until, break, continue",
+            "<strong>Functions</strong> — defining, arguments, return values",
+            "<strong>Text processing</strong> — awk, sed, cut, sort, uniq, wc, tr, xargs",
+            "<strong>Pipelines & redirection</strong> — |, >, >>, 2>&1, /dev/null, here-docs",
+            "<strong>Script best practices</strong> — set -euo pipefail, error handling, logging",
+          ]
+        },
+        {
+          title: "Storage & Disk",
+          items: [
+            "<strong>Disk usage</strong> — df -h, du -sh, lsblk, fdisk -l",
+            "<strong>Mounting</strong> — mount, umount, /etc/fstab",
+            "<strong>LVM basics</strong> — pvcreate, vgcreate, lvcreate, lvextend",
+          ]
+        }
+      ],
+      tools: ["bash", "vim/nano", "tmux", "ssh", "rsync", "scp", "curl", "wget"],
+      labTip: "Practice on KodeKloud Linux labs or spin a free EC2 t2.micro on AWS."
+    }
+  },
+  net: {
+    name: "Networking + Wireshark",
+    weeks: "2 weeks",
+    badge: "badge-blue",
+    sub: "OSI & TCP/IP · IP/Subnetting · DNS & DHCP · HTTP/S · SSH · Firewall · Troubleshooting",
+    detail: {
+      sections: [
+        {
+          title: "OSI & TCP/IP Model",
+          items: [
+            "<strong>OSI 7 layers</strong> — what each layer does, real-world mapping",
+            "<strong>TCP vs UDP</strong> — handshake (SYN/SYN-ACK/ACK), use cases",
+            "<strong>TCP/IP stack</strong> — how packets are encapsulated/decapsulated",
+            "<strong>Common ports</strong> — 22 SSH, 80 HTTP, 443 HTTPS, 53 DNS, 3306 MySQL etc.",
+          ]
+        },
+        {
+          title: "IP Addressing & Subnetting",
+          items: [
+            "<strong>IPv4 classes</strong> — A/B/C, private ranges (10.x, 172.16.x, 192.168.x)",
+            "<strong>CIDR notation</strong> — /24, /16, /8 — calculating host ranges",
+            "<strong>Subnetting</strong> — dividing networks, calculating broadcast/network address",
+            "<strong>IPv6 basics</strong> — awareness of format, why it matters in cloud",
+            "<strong>NAT</strong> — how SNAT/DNAT work, relevance to cloud networking",
+          ]
+        },
+        {
+          title: "DNS & DHCP",
+          items: [
+            "<strong>DNS resolution</strong> — recursive vs iterative, A, AAAA, CNAME, MX, TXT records",
+            "<strong>dig & nslookup</strong> — querying DNS, TTL, authoritative answers",
+            "<strong>DHCP flow</strong> — DORA (Discover, Offer, Request, Ack)",
+            "<strong>/etc/hosts, /etc/resolv.conf</strong> — local resolution override",
+          ]
+        },
+        {
+          title: "Protocols DevOps Must Know",
+          items: [
+            "<strong>HTTP/HTTPS</strong> — request/response structure, status codes (2xx/3xx/4xx/5xx), headers",
+            "<strong>TLS/SSL</strong> — handshake, certificates, CA, self-signed vs trusted",
+            "<strong>SSH</strong> — key-based auth, ssh-keygen, authorized_keys, config file, tunneling",
+            "<strong>FTP/SFTP/SCP</strong> — when each is used, security implications",
+          ]
+        },
+        {
+          title: "Firewall & Security",
+          items: [
+            "<strong>iptables</strong> — INPUT/OUTPUT/FORWARD chains, ACCEPT/DROP/REJECT",
+            "<strong>ufw</strong> — simplified firewall management on Ubuntu",
+            "<strong>Security Groups</strong> — AWS/cloud concept: stateful inbound/outbound rules",
+            "<strong>NACLs</strong> — stateless subnet-level filtering in AWS",
+          ]
+        },
+        {
+          title: "Troubleshooting Commands",
+          items: [
+            "<strong>ping</strong> — ICMP reachability, packet loss, RTT",
+            "<strong>traceroute / tracepath</strong> — hop-by-hop path, finding where drops occur",
+            "<strong>netstat / ss</strong> — active connections, listening ports, socket states",
+            "<strong>curl -v / wget</strong> — HTTP debugging, headers, response codes",
+            "<strong>tcpdump</strong> — packet capture on CLI, filtering by port/host",
+            "<strong>Wireshark</strong> — GUI packet analysis, display filters, following TCP streams",
+          ]
+        }
+      ],
+      tools: ["Wireshark", "tcpdump", "dig", "nslookup", "netstat", "ss", "curl", "iptables"],
+      labTip: "Capture traffic between two Docker containers using tcpdump — great hands-on practice."
+    }
+  },
+  git: {
+    name: "Git",
+    weeks: "1 week",
+    badge: "badge-green",
+    sub: "Branching · Merging · Rebasing · PRs · GitHub workflows",
+    detail: {
+      sections: [
+        {
+          title: "Core Concepts",
+          items: [
+            "<strong>Working tree, staging, repository</strong> — the three states of a file",
+            "<strong>init, clone, add, commit, push, pull, fetch</strong> — daily workflow",
+            "<strong>.gitignore</strong> — patterns, global gitignore, not tracking secrets",
+            "<strong>HEAD, refs, objects</strong> — what Git actually stores (blobs, trees, commits)",
+          ]
+        },
+        {
+          title: "Branching & Merging",
+          items: [
+            "<strong>branch, checkout, switch</strong> — creating and switching branches",
+            "<strong>merge</strong> — fast-forward vs 3-way, merge conflicts resolution",
+            "<strong>rebase</strong> — interactive rebase, squashing commits, golden rule",
+            "<strong>cherry-pick</strong> — applying specific commits across branches",
+            "<strong>stash</strong> — stash apply, pop, list, drop",
+          ]
+        },
+        {
+          title: "Remote & Collaboration",
+          items: [
+            "<strong>remote add/remove</strong> — origin, upstream conventions",
+            "<strong>Pull Requests / Merge Requests</strong> — review workflow, approval gates",
+            "<strong>Fork workflow</strong> — contributing to open source",
+            "<strong>git log --oneline --graph</strong> — visualising history",
+            "<strong>blame, bisect</strong> — debugging who changed what and when",
+          ]
+        },
+        {
+          title: "DevOps-Specific Git",
+          items: [
+            "<strong>Git hooks</strong> — pre-commit, pre-push for linting/tests",
+            "<strong>Tagging</strong> — annotated tags for releases (v1.0.0), semantic versioning",
+            "<strong>GitFlow vs trunk-based</strong> — know both, trunk-based is standard in product cos",
+            "<strong>Monorepo vs multi-repo</strong> — tradeoffs, sparse checkout",
+            "<strong>Secrets management</strong> — never commit secrets, git-secrets, BFG Repo Cleaner",
+          ]
+        }
+      ],
+      tools: ["git", "GitHub / GitLab", "pre-commit", "gh CLI"],
+      labTip: "Create a repo, practice rebasing a messy branch, then set up a pre-commit hook that runs a linter."
+    }
+  },
+  py: {
+    name: "Python for DevOps",
+    weeks: "6 weeks",
+    badge: "badge-green",
+    sub: "Data structures · Automation · APIs · Scripting",
+    detail: {
+      sections: [
+        {
+          title: "Python Fundamentals",
+          items: [
+            "<strong>Data types</strong> — str, int, float, bool, None",
+            "<strong>Collections</strong> — list, tuple, dict, set — comprehensions",
+            "<strong>Control flow</strong> — if/elif/else, for/while, break/continue, pass",
+            "<strong>Functions</strong> — args, kwargs, *args/**kwargs, lambda, decorators",
+            "<strong>Error handling</strong> — try/except/finally, raising exceptions, custom exceptions",
+            "<strong>Modules & packages</strong> — import, __init__.py, virtualenv, pip",
+          ]
+        },
+        {
+          title: "File & OS Operations",
+          items: [
+            "<strong>os / pathlib</strong> — file paths, directory walking, environment variables",
+            "<strong>shutil</strong> — copying, moving, archiving files",
+            "<strong>subprocess</strong> — running shell commands from Python, Popen, check_output",
+            "<strong>Reading/writing</strong> — text files, JSON, YAML (PyYAML), CSV, .env files",
+          ]
+        },
+        {
+          title: "Automation & Scripting",
+          items: [
+            "<strong>argparse</strong> — building CLI tools with arguments and flags",
+            "<strong>logging module</strong> — proper logging vs print, log levels, file handlers",
+            "<strong>Schedule/cron scripts</strong> — automating repetitive tasks",
+            "<strong>Paramiko</strong> — SSH automation from Python",
+            "<strong>Fabric</strong> — remote command execution over SSH",
+          ]
+        },
+        {
+          title: "APIs & HTTP",
+          items: [
+            "<strong>requests library</strong> — GET/POST/PUT/DELETE, headers, auth, JSON parsing",
+            "<strong>REST API concepts</strong> — endpoints, status codes, pagination, rate limits",
+            "<strong>boto3 (AWS SDK)</strong> — managing EC2, S3, IAM programmatically",
+            "<strong>Kubernetes Python client</strong> — interacting with K8s API",
+            "<strong>Webhooks</strong> — receiving and processing GitHub/GitLab webhooks",
+          ]
+        },
+        {
+          title: "Testing & Quality",
+          items: [
+            "<strong>pytest</strong> — writing unit tests, fixtures, parametrize, mocking",
+            "<strong>unittest.mock</strong> — patching external calls in tests",
+            "<strong>flake8 / black</strong> — linting and auto-formatting",
+            "<strong>type hints</strong> — mypy for static analysis",
+          ]
+        }
+      ],
+      tools: ["Python 3.10+", "pip", "virtualenv/venv", "requests", "boto3", "pytest", "PyYAML"],
+      labTip: "Build a script that reads an AWS S3 bucket listing and outputs a formatted report — combines boto3, argparse, and logging."
+    }
+  },
+  aws: {
+    name: "AWS (Cloud Provider)",
+    weeks: "6–8 weeks",
+    badge: "badge-yellow",
+    sub: "EC2 · S3 · IAM · VPC · RDS · Lambda · CloudWatch · EKS",
+    detail: {
+      sections: [
+        {
+          title: "Core Infrastructure (Must Know)",
+          items: [
+            "<strong>IAM</strong> — users, groups, roles, policies (inline vs managed), least privilege, assume role, cross-account access",
+            "<strong>VPC</strong> — subnets (public/private), route tables, Internet Gateway, NAT Gateway, VPC peering, endpoints",
+            "<strong>EC2</strong> — instance types, AMIs, key pairs, user data scripts, spot vs on-demand, Auto Scaling Groups, Launch Templates",
+            "<strong>S3</strong> — buckets, versioning, lifecycle policies, bucket policies, pre-signed URLs, S3 events",
+            "<strong>EBS & EFS</strong> — volume types (gp3, io1), snapshots, attaching to EC2, EFS for shared storage",
+          ]
+        },
+        {
+          title: "Networking & Security",
+          items: [
+            "<strong>Security Groups & NACLs</strong> — stateful vs stateless, inbound/outbound rules",
+            "<strong>ALB / NLB</strong> — load balancer types, target groups, health checks, listener rules",
+            "<strong>Route 53</strong> — hosted zones, record types, routing policies (weighted, failover)",
+            "<strong>CloudFront</strong> — CDN basics, origins, cache behaviors, HTTPS",
+            "<strong>ACM</strong> — provisioning and attaching TLS certificates",
+          ]
+        },
+        {
+          title: "Compute & Serverless",
+          items: [
+            "<strong>Lambda</strong> — function handlers, triggers (S3, API GW, SNS), layers, cold starts, concurrency",
+            "<strong>API Gateway</strong> — REST API, HTTP API, integration with Lambda",
+            "<strong>ECS vs EKS</strong> — Fargate vs EC2 launch type, task definitions, EKS node groups",
+            "<strong>Elastic Beanstalk</strong> — PaaS deployment, when to use vs manual setup",
+          ]
+        },
+        {
+          title: "Data & Messaging",
+          items: [
+            "<strong>RDS</strong> — managed databases, Multi-AZ, read replicas, parameter groups",
+            "<strong>DynamoDB</strong> — NoSQL, partition keys, GSIs, on-demand vs provisioned",
+            "<strong>SQS</strong> — standard vs FIFO queues, dead-letter queues, visibility timeout",
+            "<strong>SNS</strong> — pub/sub, fan-out pattern, topic subscriptions",
+            "<strong>ElastiCache</strong> — Redis vs Memcached, use cases for caching",
+          ]
+        },
+        {
+          title: "Observability & DevOps Services",
+          items: [
+            "<strong>CloudWatch</strong> — metrics, logs, alarms, dashboards, log insights queries",
+            "<strong>CloudTrail</strong> — API audit logging, who did what and when",
+            "<strong>AWS Config</strong> — compliance rules, config history",
+            "<strong>CodePipeline / CodeBuild / CodeDeploy</strong> — native AWS CI/CD",
+            "<strong>Systems Manager (SSM)</strong> — Parameter Store, Session Manager (no bastion needed)",
+            "<strong>Secrets Manager</strong> — storing and rotating secrets, app integration",
+          ]
+        }
+      ],
+      tools: ["AWS CLI v2", "boto3", "AWS Console", "CloudFormation", "CDK basics", "Terraform on AWS"],
+      labTip: "Build a 3-tier app: ALB → EC2 Auto Scaling → RDS in private subnet. Use SSM Parameter Store for DB creds. This covers 80% of interview scenarios."
+    }
+  },
+  docker: {
+    name: "Docker + Kubernetes (Intro)",
+    weeks: "4 weeks",
+    badge: "badge-yellow",
+    sub: "Dockerfile · images · containers · volumes · networks · docker-compose",
+    detail: {
+      sections: [
+        {
+          title: "Docker Core Concepts",
+          items: [
+            "<strong>Images vs containers</strong> — layered filesystem, copy-on-write",
+            "<strong>docker build</strong> — context, caching layers, multi-stage builds",
+            "<strong>Dockerfile instructions</strong> — FROM, RUN, COPY, ADD, ENV, ARG, EXPOSE, CMD, ENTRYPOINT",
+            "<strong>docker run flags</strong> — -d, -p, -v, --env, --network, --rm, --name",
+            "<strong>docker exec</strong> — getting a shell inside running container",
+          ]
+        },
+        {
+          title: "Images & Registry",
+          items: [
+            "<strong>Docker Hub / ECR / GCR</strong> — pushing and pulling images",
+            "<strong>Tagging strategy</strong> — latest vs semver tags, immutable tags",
+            "<strong>Image size optimization</strong> — alpine base, .dockerignore, multi-stage builds",
+            "<strong>docker inspect / docker history</strong> — debugging image layers",
+            "<strong>Scanning images</strong> — docker scout, trivy for vulnerability scanning",
+          ]
+        },
+        {
+          title: "Volumes & Networking",
+          items: [
+            "<strong>Volumes</strong> — named volumes, bind mounts, tmpfs — when to use each",
+            "<strong>Network drivers</strong> — bridge, host, none, overlay",
+            "<strong>Container DNS</strong> — containers resolving each other by name on same network",
+            "<strong>Port mapping</strong> — host:container mapping, exposing vs publishing",
+          ]
+        },
+        {
+          title: "Docker Compose",
+          items: [
+            "<strong>docker-compose.yml structure</strong> — services, volumes, networks, env_file",
+            "<strong>depends_on & healthcheck</strong> — startup ordering",
+            "<strong>docker compose up/down/logs/exec</strong> — day-to-day workflow",
+            "<strong>Override files</strong> — docker-compose.override.yml for local dev vs prod",
+            "<strong>Multi-container apps</strong> — app + DB + Redis in one compose file",
+          ]
+        },
+        {
+          title: "Kubernetes Introduction",
+          items: [
+            "<strong>Why K8s</strong> — what Docker Compose can't do at scale",
+            "<strong>Pod</strong> — smallest deployable unit, containers in a pod share network",
+            "<strong>Deployment</strong> — desired state, replicas, rolling update strategy",
+            "<strong>Service</strong> — ClusterIP, NodePort, LoadBalancer — exposing pods",
+            "<strong>kubectl basics</strong> — get, describe, logs, exec, apply, delete",
+            "<strong>Namespaces</strong> — logical isolation, kube-system vs default",
+          ]
+        }
+      ],
+      tools: ["Docker Desktop / Docker CE", "docker compose", "kubectl", "minikube / kind", "trivy", "dive"],
+      labTip: "Dockerize a Node.js or Python Flask app with multi-stage build, run it with compose alongside a DB, then deploy the same app to a local minikube cluster."
+    }
+  },
+  cicd: {
+    name: "CI/CD",
+    weeks: "4 weeks",
+    badge: "badge-purple",
+    sub: "Jenkins OR GitLab CI/CD · Pipeline as code · Build → Test → Deploy",
+    detail: {
+      sections: [
+        {
+          title: "CI/CD Fundamentals",
+          items: [
+            "<strong>CI vs CD vs CD</strong> — Continuous Integration / Delivery / Deployment differences",
+            "<strong>Pipeline stages</strong> — Source → Build → Test → Security Scan → Deploy → Verify",
+            "<strong>Artifacts</strong> — what gets built, stored, and promoted between stages",
+            "<strong>Triggers</strong> — push, PR, tag, scheduled, manual approval gates",
+            "<strong>Pipeline as Code</strong> — why YAML/Groovy in repo is better than GUI config",
+          ]
+        },
+        {
+          title: "GitLab CI/CD (Recommended First)",
+          items: [
+            "<strong>.gitlab-ci.yml structure</strong> — stages, jobs, script, rules, when",
+            "<strong>Runners</strong> — shared vs self-hosted, Docker executor, runner registration",
+            "<strong>Variables & secrets</strong> — masked variables, protected branches, vault integration",
+            "<strong>Caching & artifacts</strong> — cache: paths, artifacts: paths, expire_in",
+            "<strong>Environments & deployments</strong> — staging, production, manual deploys, rollback",
+            "<strong>include & extends</strong> — reusable templates, DRY pipelines",
+          ]
+        },
+        {
+          title: "Jenkins (Know the Concepts)",
+          items: [
+            "<strong>Jenkinsfile</strong> — declarative vs scripted pipeline syntax",
+            "<strong>Stages & steps</strong> — sh, echo, withCredentials, parallel stages",
+            "<strong>Plugins</strong> — Docker, Kubernetes, Blue Ocean, Slack notification",
+            "<strong>Shared libraries</strong> — reusable Groovy functions across pipelines",
+            "<strong>Jenkins agents</strong> — dynamic K8s agents, static agents",
+          ]
+        },
+        {
+          title: "Key CI/CD Practices",
+          items: [
+            "<strong>Build once, deploy many</strong> — same artifact to all environments",
+            "<strong>Semantic versioning</strong> — automated version bumping from Git tags",
+            "<strong>Docker image build in CI</strong> — build, tag, push to ECR/GCR in pipeline",
+            "<strong>Deployment strategies</strong> — rolling, blue/green, canary — know the tradeoffs",
+            "<strong>Rollback strategy</strong> — redeploy previous image tag, feature flags",
+            "<strong>Notifications</strong> — Slack/email on failure, deployment status updates",
+          ]
+        },
+        {
+          title: "Security in CI/CD (DevSecOps)",
+          items: [
+            "<strong>Secret scanning</strong> — GitLeaks, truffleHog in pipeline",
+            "<strong>SAST</strong> — static analysis (Semgrep, Bandit for Python, ESLint)",
+            "<strong>Container scanning</strong> — Trivy in build stage, fail on CRITICAL vulns",
+            "<strong>Dependency scanning</strong> — Dependabot, OWASP Dependency-Check",
+            "<strong>OIDC for cloud auth</strong> — GitLab/GitHub OIDC → AWS role (no long-lived keys)",
+          ]
+        }
+      ],
+      tools: ["GitLab CI/CD", "Jenkins", "GitHub Actions", "ArgoCD (awareness)", "Trivy", "Semgrep"],
+      labTip: "Build a complete pipeline: push code → lint → test → build Docker image → push to registry → deploy to K8s. This is the #1 portfolio project for product company interviews."
+    }
+  },
+  k8s: {
+    name: "Kubernetes (Full Deep Dive)",
+    weeks: "6 weeks",
+    badge: "badge-blue",
+    sub: "Architecture · Workloads · Networking · RBAC · Helm · Ingress",
+    detail: {
+      sections: [
+        {
+          title: "Architecture & Control Plane",
+          items: [
+            "<strong>Control plane components</strong> — API server, etcd, scheduler, controller manager, cloud controller",
+            "<strong>Worker node components</strong> — kubelet, kube-proxy, container runtime (containerd)",
+            "<strong>How requests flow</strong> — kubectl → API server → etcd → scheduler → kubelet",
+            "<strong>etcd</strong> — distributed key-value store, why backup matters",
+            "<strong>kubeconfig</strong> — contexts, clusters, users, namespaces",
+          ]
+        },
+        {
+          title: "Core Workloads",
+          items: [
+            "<strong>Pod</strong> — spec, lifecycle phases, init containers, sidecar pattern",
+            "<strong>Deployment</strong> — replicas, rolling update, maxSurge/maxUnavailable, rollback",
+            "<strong>ReplicaSet</strong> — how Deployments use them under the hood",
+            "<strong>StatefulSet</strong> — ordered pods, stable network IDs, persistent volumes per pod",
+            "<strong>DaemonSet</strong> — one pod per node, log agents, monitoring agents",
+            "<strong>Job & CronJob</strong> — one-off tasks, scheduled batch workloads",
+          ]
+        },
+        {
+          title: "Configuration & Storage",
+          items: [
+            "<strong>ConfigMap</strong> — env vars, config files, mounted as volumes",
+            "<strong>Secret</strong> — base64 encoded (not encrypted by default), sealed secrets awareness",
+            "<strong>PersistentVolume & PVC</strong> — static vs dynamic provisioning, storage classes",
+            "<strong>Resource requests & limits</strong> — CPU/memory, QoS classes (Guaranteed, Burstable, BestEffort)",
+            "<strong>HPA</strong> — Horizontal Pod Autoscaler, CPU/custom metrics triggers",
+          ]
+        },
+        {
+          title: "Networking",
+          items: [
+            "<strong>Service types</strong> — ClusterIP, NodePort, LoadBalancer, ExternalName",
+            "<strong>DNS in K8s</strong> — CoreDNS, service.namespace.svc.cluster.local resolution",
+            "<strong>Ingress & IngressController</strong> — NGINX ingress, rules, TLS termination, path routing",
+            "<strong>Network Policies</strong> — pod-level firewall, ingress/egress rules",
+            "<strong>CNI plugins</strong> — Calico, Flannel, Cilium — awareness of differences",
+          ]
+        },
+        {
+          title: "RBAC & Security",
+          items: [
+            "<strong>ServiceAccounts</strong> — pod identity, token mounting, IRSA on AWS",
+            "<strong>Roles & ClusterRoles</strong> — namespace-scoped vs cluster-scoped permissions",
+            "<strong>RoleBinding & ClusterRoleBinding</strong> — attaching roles to users/SA/groups",
+            "<strong>Pod Security</strong> — securityContext, runAsNonRoot, readOnlyRootFilesystem",
+            "<strong>Admission controllers</strong> — OPA/Gatekeeper, Kyverno for policy enforcement",
+          ]
+        },
+        {
+          title: "Helm & Operations",
+          items: [
+            "<strong>Helm charts</strong> — Chart.yaml, values.yaml, templates, helpers",
+            "<strong>helm install/upgrade/rollback/uninstall</strong> — release management",
+            "<strong>Helm repositories</strong> — ArtifactHub, custom repos",
+            "<strong>kubectl debug & troubleshooting</strong> — describe, logs --previous, events, exec",
+            "<strong>Node management</strong> — cordon, drain, taint, toleration",
+            "<strong>Cluster upgrades</strong> — control plane first, then nodes, PodDisruptionBudgets",
+          ]
+        }
+      ],
+      tools: ["kubectl", "Helm", "k9s", "minikube/kind/k3s", "Lens IDE", "ArgoCD", "Kustomize"],
+      labTip: "CKA exam is the target here. Use killer.sh and KodeKloud's CKA course — Mumshad's course is the best. Build muscle memory for kubectl commands under time pressure."
+    }
+  },
+  nginx: {
+    name: "NGINX (Network & Infra Services)",
+    weeks: "4 weeks",
+    badge: "badge-blue",
+    sub: "Reverse proxy · Forward proxy · Caching · Firewall config",
+    detail: {
+      sections: [
+        {
+          title: "NGINX Fundamentals",
+          items: [
+            "<strong>nginx.conf structure</strong> — main, events, http, server, location blocks",
+            "<strong>Directives</strong> — listen, server_name, root, index, try_files",
+            "<strong>Worker processes & connections</strong> — worker_processes auto, worker_connections",
+            "<strong>nginx -t & reload</strong> — testing config, zero-downtime reload",
+            "<strong>Logging</strong> — access_log, error_log, custom log formats",
+          ]
+        },
+        {
+          title: "Reverse Proxy",
+          items: [
+            "<strong>proxy_pass</strong> — forwarding requests to upstream app servers",
+            "<strong>Upstream block</strong> — load balancing between multiple backends (round-robin, least_conn, ip_hash)",
+            "<strong>proxy_set_header</strong> — passing X-Real-IP, X-Forwarded-For, Host",
+            "<strong>Health checks</strong> — passive vs active (NGINX Plus), upstream failover",
+            "<strong>WebSocket proxying</strong> — upgrade headers, timeouts",
+          ]
+        },
+        {
+          title: "SSL/TLS Termination",
+          items: [
+            "<strong>ssl_certificate & ssl_certificate_key</strong> — loading cert and key",
+            "<strong>Let's Encrypt + Certbot</strong> — automated free TLS certificates",
+            "<strong>HTTPS redirect</strong> — forcing HTTP → HTTPS with 301",
+            "<strong>ssl_protocols & ssl_ciphers</strong> — disabling weak protocols (TLSv1.0/1.1)",
+            "<strong>HSTS header</strong> — Strict-Transport-Security, preload",
+          ]
+        },
+        {
+          title: "Caching Strategies",
+          items: [
+            "<strong>proxy_cache_path</strong> — cache zone config, levels, max_size",
+            "<strong>proxy_cache_valid</strong> — caching by status code and duration",
+            "<strong>Cache-Control headers</strong> — respecting upstream cache directives",
+            "<strong>Static asset caching</strong> — expires directive, browser caching for CSS/JS/images",
+            "<strong>Cache bypass</strong> — proxy_cache_bypass for authenticated requests",
+          ]
+        },
+        {
+          title: "Security & Rate Limiting",
+          items: [
+            "<strong>limit_req_zone & limit_req</strong> — rate limiting by IP, burst handling",
+            "<strong>limit_conn</strong> — connection limits per IP",
+            "<strong>allow/deny</strong> — IP whitelisting/blacklisting",
+            "<strong>Security headers</strong> — X-Frame-Options, X-Content-Type-Options, CSP",
+            "<strong>Basic auth</strong> — htpasswd, auth_basic for protecting endpoints",
+          ]
+        }
+      ],
+      tools: ["NGINX", "Certbot", "NGINX Proxy Manager", "OpenSSL", "ab / wrk (load testing)"],
+      labTip: "Set up NGINX as reverse proxy in front of two Docker app containers with load balancing, SSL termination, and rate limiting. This mirrors real production setups."
+    }
+  },
+  ansible: {
+    name: "Ansible (Configuration Management)",
+    weeks: "4 weeks",
+    badge: "badge-purple",
+    sub: "Playbooks · Roles · Inventory · Idempotency · AWX",
+    detail: {
+      sections: [
+        {
+          title: "Core Concepts",
+          items: [
+            "<strong>Agentless architecture</strong> — SSH-based, no daemon on managed nodes",
+            "<strong>Inventory</strong> — static (INI/YAML), dynamic (AWS EC2 plugin), host groups, vars",
+            "<strong>Ad-hoc commands</strong> — ansible all -m ping, -m shell, -m copy",
+            "<strong>Idempotency</strong> — running same playbook multiple times = same result",
+            "<strong>Ansible configuration</strong> — ansible.cfg, environment variables, precedence",
+          ]
+        },
+        {
+          title: "Playbooks",
+          items: [
+            "<strong>Playbook structure</strong> — hosts, become, vars, tasks, handlers",
+            "<strong>Common modules</strong> — apt/yum, copy, template, file, service, user, git, command, shell",
+            "<strong>Variables</strong> — vars, vars_files, host_vars, group_vars, extra-vars (-e), precedence order",
+            "<strong>Conditionals</strong> — when clause, and/or logic, registered variables",
+            "<strong>Loops</strong> — loop, with_items, with_dict, with_fileglob",
+            "<strong>Handlers</strong> — notify, running once at end (restart nginx only when config changed)",
+          ]
+        },
+        {
+          title: "Roles & Galaxy",
+          items: [
+            "<strong>Role structure</strong> — tasks/, handlers/, templates/, files/, vars/, defaults/, meta/",
+            "<strong>ansible-galaxy</strong> — installing community roles, creating role scaffolding",
+            "<strong>Role dependencies</strong> — meta/main.yml dependencies",
+            "<strong>Reusable roles</strong> — parameterized roles for nginx, docker, users",
+          ]
+        },
+        {
+          title: "Templates & Jinja2",
+          items: [
+            "<strong>Jinja2 basics</strong> — {{ var }}, {% if %}, {% for %}, filters",
+            "<strong>template module</strong> — generating config files from templates",
+            "<strong>Common filters</strong> — default(), lower(), upper(), join(), selectattr()",
+            "<strong>lookup plugin</strong> — reading files, env vars, AWS secrets",
+          ]
+        },
+        {
+          title: "Advanced & AWX",
+          items: [
+            "<strong>Vault</strong> — ansible-vault encrypt/decrypt, vault in CI/CD",
+            "<strong>Tags</strong> — running subsets of a playbook (--tags, --skip-tags)",
+            "<strong>Error handling</strong> — ignore_errors, failed_when, block/rescue/always",
+            "<strong>Dynamic inventory</strong> — AWS EC2 plugin, automatically discovering instances",
+            "<strong>AWX/Tower</strong> — web UI for Ansible, RBAC, job templates, scheduled runs",
+          ]
+        }
+      ],
+      tools: ["Ansible", "ansible-lint", "Molecule (testing roles)", "AWX", "Semaphore"],
+      labTip: "Write a playbook that provisions an EC2 instance, installs Docker, deploys an app container, and configures NGINX as a proxy. Use roles for each logical part."
+    }
+  },
+  tf: {
+    name: "Terraform (IaC)",
+    weeks: "4 weeks",
+    badge: "badge-green",
+    sub: "Providers · Resources · State · Modules · Workspaces · AWS",
+    detail: {
+      sections: [
+        {
+          title: "Core Concepts",
+          items: [
+            "<strong>IaC principles</strong> — declarative vs imperative, why Terraform beats ClickOps",
+            "<strong>HCL syntax</strong> — blocks, arguments, expressions, types (string/number/bool/list/map/object)",
+            "<strong>Providers</strong> — AWS, Azure, GCP providers, version pinning, authentication",
+            "<strong>Resources vs Data sources</strong> — creating vs reading existing infrastructure",
+            "<strong>terraform init/plan/apply/destroy</strong> — the core workflow",
+          ]
+        },
+        {
+          title: "State Management",
+          items: [
+            "<strong>terraform.tfstate</strong> — what it stores, why it's sensitive",
+            "<strong>Remote state</strong> — S3 backend with DynamoDB locking (standard AWS setup)",
+            "<strong>State commands</strong> — terraform state list, show, mv, rm",
+            "<strong>State locking</strong> — preventing concurrent applies, handling lock errors",
+            "<strong>terraform import</strong> — importing existing resources into state",
+          ]
+        },
+        {
+          title: "Variables & Outputs",
+          items: [
+            "<strong>Input variables</strong> — var.x, variable blocks, types, defaults, validation",
+            "<strong>Local values</strong> — locals block, computed values",
+            "<strong>Outputs</strong> — output blocks, cross-module references",
+            "<strong>Variable precedence</strong> — tfvars, env vars (TF_VAR_), CLI -var flags",
+            "<strong>Sensitive variables</strong> — sensitive=true, not showing in plan output",
+          ]
+        },
+        {
+          title: "Modules",
+          items: [
+            "<strong>Module structure</strong> — main.tf, variables.tf, outputs.tf, versions.tf",
+            "<strong>Calling modules</strong> — source (local, registry, Git), passing variables",
+            "<strong>Terraform Registry</strong> — using community modules (terraform-aws-modules)",
+            "<strong>Module versioning</strong> — pinning module versions, avoiding breaking changes",
+            "<strong>Composition pattern</strong> — root module calling vpc, eks, rds submodules",
+          ]
+        },
+        {
+          title: "Advanced & Best Practices",
+          items: [
+            "<strong>Workspaces</strong> — managing dev/staging/prod with same code, limitations",
+            "<strong>count & for_each</strong> — creating multiple resources dynamically",
+            "<strong>depends_on</strong> — explicit dependencies beyond implicit references",
+            "<strong>Lifecycle rules</strong> — create_before_destroy, prevent_destroy, ignore_changes",
+            "<strong>Terraform in CI/CD</strong> — plan in PR, apply on merge, Atlantis, Terragrunt awareness",
+            "<strong>Security</strong> — never store secrets in tfvars, use SSM/Vault, tfsec scanning",
+          ]
+        }
+      ],
+      tools: ["Terraform CLI", "tfenv", "tfsec", "Terragrunt", "Infracost", "Atlantis"],
+      labTip: "Build a complete AWS environment with Terraform: VPC + subnets, EC2 with Auto Scaling, RDS in private subnet, ALB, all in reusable modules. Store state in S3. Target the Terraform Associate cert while doing this."
+    }
+  },
+  obs: {
+    name: "Monitoring & Logging",
+    weeks: "Ongoing",
+    badge: "badge-green",
+    sub: "Prometheus · Grafana · Alerting · Log aggregation",
+    detail: {
+      sections: [
+        {
+          title: "Monitoring Fundamentals",
+          items: [
+            "<strong>Four Golden Signals</strong> — Latency, Traffic, Errors, Saturation (Google SRE)",
+            "<strong>Metrics vs Logs vs Traces</strong> — the observability pillars, when to use each",
+            "<strong>Push vs Pull model</strong> — Prometheus pulls (scrapes), others push",
+            "<strong>Cardinality</strong> — why high-cardinality labels kill Prometheus performance",
+            "<strong>SLI / SLO / SLA</strong> — defining and measuring reliability targets",
+          ]
+        },
+        {
+          title: "Prometheus",
+          items: [
+            "<strong>Architecture</strong> — Prometheus server, exporters, Alertmanager, Pushgateway",
+            "<strong>Exporters</strong> — node_exporter (host metrics), cAdvisor (container), blackbox_exporter (endpoints)",
+            "<strong>Scrape config</strong> — prometheus.yml, job_name, targets, relabeling",
+            "<strong>PromQL</strong> — rate(), increase(), histogram_quantile(), by/without, recording rules",
+            "<strong>Alerting rules</strong> — alert conditions, for duration, labels, annotations",
+            "<strong>Alertmanager</strong> — routing, grouping, silences, receivers (Slack, PagerDuty, email)",
+          ]
+        },
+        {
+          title: "Grafana",
+          items: [
+            "<strong>Data sources</strong> — connecting Prometheus, CloudWatch, Loki, Elasticsearch",
+            "<strong>Dashboard building</strong> — panels, variables (for filtering), time range control",
+            "<strong>Panel types</strong> — time series, stat, gauge, table, heatmap, logs panel",
+            "<strong>Alerting in Grafana</strong> — alert rules, notification policies, contact points",
+            "<strong>Dashboard as code</strong> — Grafonnet, provisioning via YAML, GitOps for dashboards",
+          ]
+        },
+        {
+          title: "Log Management",
+          items: [
+            "<strong>Loki</strong> — Grafana's log aggregation, LogQL queries, label-based indexing",
+            "<strong>Promtail / Alloy</strong> — log shipping agent, scraping container logs",
+            "<strong>ELK Stack awareness</strong> — Elasticsearch + Logstash + Kibana (common in enterprises)",
+            "<strong>Structured logging</strong> — JSON logs, log levels, correlation IDs for tracing",
+            "<strong>Log retention & cost</strong> — CloudWatch Logs retention policies, S3 archiving",
+          ]
+        },
+        {
+          title: "K8s Monitoring Stack",
+          items: [
+            "<strong>kube-prometheus-stack</strong> — Helm chart deploying Prometheus + Grafana + rules",
+            "<strong>ServiceMonitor & PodMonitor</strong> — CRDs for scraping K8s services",
+            "<strong>K8s events</strong> — kubectl get events, event-based alerting",
+            "<strong>Resource quotas & LimitRange</strong> — preventing resource exhaustion",
+            "<strong>Distributed tracing awareness</strong> — Jaeger, Tempo, OpenTelemetry basics",
+          ]
+        }
+      ],
+      tools: ["Prometheus", "Grafana", "Alertmanager", "Loki", "Promtail", "node_exporter", "kube-prometheus-stack"],
+      labTip: "Deploy kube-prometheus-stack via Helm on your local K8s cluster, import a Node.js app dashboard from Grafana Labs, then write a PromQL alert that fires when error rate > 1%."
+    }
+  }
+};
+
+const phases = [
+  { num: "Phase 1", title: "Foundation", weeks: "Weeks 1–5", delay: 0.3, topics: ["linux","net"] },
+  { num: "Phase 2", title: "Core Dev Skills", weeks: "Weeks 6–12", delay: 0.4, topics: ["git","py"] },
+  { num: "Phase 3", title: "Cloud + Containers", weeks: "Weeks 13–22", delay: 0.5, topics: ["aws","docker"] },
+  { num: "Phase 4", title: "Automation & Delivery", weeks: "Weeks 23–30", delay: 0.6, topics: ["cicd","ansible"] },
+  { num: "Phase 5", title: "Kubernetes Deep Dive", weeks: "Weeks 31–38", delay: 0.7, topics: ["k8s","nginx"] },
+  { num: "Phase 6", title: "IaC & Observability", weeks: "Weeks 39–46", delay: 0.8, topics: ["tf","obs"] },
+];
+
+const state = JSON.parse(localStorage.getItem('devops-roadmap-v2') || '{}');
+const expanded = {};
+
+function save() { localStorage.setItem('devops-roadmap-v2', JSON.stringify(state)); }
+
+function updateProgress() {
+  const allIds = Object.keys(TOPICS);
+  const done = allIds.filter(id => state[id]).length;
+  const pct = Math.round((done / allIds.length) * 100);
+  document.getElementById('mainBar').style.width = pct + '%';
+  document.getElementById('mainPct').textContent = pct + '%';
+  document.getElementById('weeksDone').textContent = done + ' / ' + allIds.length + ' topics';
+}
+
+function toggleCheck(id, e) {
+  e.stopPropagation();
+  state[id] = !state[id];
+  save();
+  const row = document.getElementById('row-' + id);
+  const check = row.querySelector('.check');
+  row.classList.toggle('done', state[id]);
+  check.classList.toggle('checked', state[id]);
+  updateProgress();
+}
+
+function toggleDetail(id) {
+  expanded[id] = !expanded[id];
+  const detail = document.getElementById('detail-' + id);
+  const btn = document.getElementById('btn-' + id);
+  detail.classList.toggle('open', expanded[id]);
+  btn.textContent = expanded[id] ? '▲ collapse' : '▼ details';
+}
+
+function togglePhase(phaseEl) {
+  phaseEl.classList.toggle('collapsed');
+}
+
+function render() {
+  const wrap = document.getElementById('roadmap');
+  wrap.innerHTML = '';
+
+  phases.forEach(phase => {
+    const el = document.createElement('div');
+    el.className = 'phase';
+    el.style.animationDelay = phase.delay + 's';
+
+    const topicsHTML = phase.topics.map(id => {
+      const t = TOPICS[id];
+      const d = t.detail;
+
+      const sectionsHTML = d.sections.map(s => `
+        <div class="detail-section">
+          <div class="detail-section-title">${s.title}</div>
+          <div class="subtopic-list">
+            ${s.items.map(item => `<div class="subtopic-item">${item}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const toolsHTML = d.tools.map(t => `<span class="tag">${t}</span>`).join('');
+
+      return `
+        <div class="topic ${state[id] ? 'done' : ''}" id="row-${id}">
+          <div class="topic-header" onclick="toggleDetail('${id}')">
+            <div class="check ${state[id] ? 'checked' : ''}" onclick="toggleCheck('${id}', event)">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#0a0e17" stroke-width="2.5" stroke-linecap="round">
+                <polyline points="2 6 5 9 10 3"/>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <div class="topic-name">${t.name}</div>
+              <div class="topic-sub">${t.sub}</div>
+            </div>
+            <span class="topic-badge ${t.badge}">${t.weeks}</span>
+            <button class="expand-btn" id="btn-${id}" onclick="event.stopPropagation(); toggleDetail('${id}')">▼ details</button>
+          </div>
+          <div class="topic-detail" id="detail-${id}">
+            <div class="detail-inner">
+              ${sectionsHTML}
+              <div class="detail-section">
+                <div class="detail-section-title">Tools to Learn</div>
+                <div class="detail-tags">${toolsHTML}</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-section-title">💡 Lab Tip</div>
+                <div class="subtopic-item">${d.labTip}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="phase-header" onclick="togglePhase(this.parentElement)">
+        <span class="phase-num">${phase.num}</span>
+        <span class="phase-title">${phase.title}</span>
+        <span class="phase-weeks">${phase.weeks}</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <div class="phase-body">${topicsHTML}</div>
+    `;
+
+    wrap.appendChild(el);
+  });
+
+  updateProgress();
+}
+
+render();
+</script>
+
+<div class="note" style="max-width:900px;margin:40px auto 0;padding:18px 22px 18px;position:relative;z-index:1;">
+  <strong>Tip:</strong> Don't rush weeks — if a topic clicks early, spend the extra time on hands-on labs (KodeKloud, Killer.sh). Real DevOps interviews are scenario-based, not theory quizzes. Build something with each tool you learn.
+</div>
+
+</div>
+</body>
+</html>
